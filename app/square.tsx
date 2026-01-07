@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FontAwesome6 } from "@expo/vector-icons"
+import { FontAwesome6 } from "@expo/vector-icons";
 
 export default function Square() {
   const router = useRouter();
@@ -28,24 +28,6 @@ export default function Square() {
 
   return (
     <View style={styles.body}>
-      <View style={{flexDirection: "row", justifyContent: "space-between", width: "100%"}}>
-        <TouchableOpacity
-          style={styles.button2}
-          onPress={() => router.navigate("..")}
-        >
-          <FontAwesome6 name="chevron-left" size={20}/>
-          <Text style={styles.textButton}>กลับหน้าแรก</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.button2}
-          onPress={() => router.navigate("/page3")}
-        >
-          <Text style={styles.textButton}>ไปหน้า 3</Text>
-          <FontAwesome6 name="angle-right" size={20}/>
-        </TouchableOpacity>
-      </View>
-
       <View style={styles.container}>
         <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
 
@@ -69,6 +51,29 @@ export default function Square() {
           <Text style={styles.textButton}>คำนวณ</Text>
         </TouchableOpacity>
       </View>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          width: "100%",
+        }}
+      >
+        <TouchableOpacity
+          style={styles.button2}
+          onPress={() => router.navigate("..")}
+        >
+          <FontAwesome6 name="chevron-left" size={20} />
+          <Text style={styles.textButton}>กลับหน้าแรก</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.button2}
+          onPress={() => router.navigate("/page3")}
+        >
+          <Text style={styles.textButton}>ไปหน้า 3</Text>
+          <FontAwesome6 name="angle-right" size={20} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -86,7 +91,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   textInput: {
-    backgroundColor: "#cafcd7",
+    backgroundColor: "#cae6fcff",
     padding: 15,
     borderWidth: 1,
     width: "80%",
@@ -98,14 +103,14 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 15,
-    backgroundColor: "#fcd9d7",
+    backgroundColor: "#f3d7fcff",
     borderRadius: 15,
     margin: 10,
   },
   button2: {
     flexDirection: "row",
     padding: 15,
-    backgroundColor: "#fcd9d7",
+    backgroundColor: "#adffa7ff",
     borderRadius: 15,
     margin: 10,
     alignItems: "center",

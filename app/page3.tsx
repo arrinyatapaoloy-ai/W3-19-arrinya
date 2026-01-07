@@ -12,26 +12,48 @@ import { FontAwesome6 } from "@expo/vector-icons";
 export default function Square() {
   const router = useRouter();
 
-  // พท.สี่เหลี่ยม = กว้าง * ยาว
+  const [mass, setMass] = useState("");
+  const [velocity, setVelocity] = useState("");
+  const [energy, setEnergy] = useState(0);
 
-  const [price, setPrice] = useState("");
-  const [rate, setRate] = useState("");
-  const [time, setTime] = useState("");
-  const [interest, setInterest] = useState(0);
-  const [total, setTotal] = useState(0);
+  function calKineticEnergy() {
+    const m = parseFloat(mass) || 0;
+    const v = parseFloat(velocity) || 0;
 
-  function calIntersest() {
-    const p = parseFloat(price) || 0;
-    const r = parseFloat(rate) || 0;
-    const t = Number(time);
-
-    const i = p * r * t;
-    setInterest(i);
-    setTotal(p + i);
+    const e = 0.5 * m * v * v;
+    setEnergy(e);
   }
 
   return (
     <View style={styles.body}>
+
+      <View style={styles.container}>
+
+       <Text style={styles.mainTitle}>คำนวณพลังงานจลน์</Text>
+        <Text style={styles.textResult}>
+          มวล {mass || 0} kg{"\n"}
+          ความเร็ว {velocity || 0} m/s{"\n"}
+          พลังงานจลน์ {energy} J
+        </Text>
+
+        <TextInput
+          value={mass}
+          onChangeText={setMass}
+          style={styles.textInput}
+          placeholder="มวล (kg)"
+          keyboardType="numeric"
+        />
+        <TextInput
+          value={velocity}
+          onChangeText={setVelocity}
+          style={styles.textInput}
+          placeholder="ความเร็ว (m/s)"
+          keyboardType="numeric"
+        />
+        <TouchableOpacity style={styles.button} onPress={() => calKineticEnergy()}>
+          <Text style={styles.textButton}>คำนวณ</Text>
+        </TouchableOpacity>
+      </View>
       <View
         style={{
           flexDirection: "row",
@@ -45,38 +67,6 @@ export default function Square() {
         >
           <FontAwesome6 name="chevron-left" size={20} />
           <Text style={styles.textButton}>กลับหน้าแรก</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.container}>
-
-        <Text style={styles.mainTitle}>คำนวณดอกเบี้ย</Text>
-        <Text style={styles.textResult}>
-          เงินต้น {price || 0} บาท{"\n"}
-          ดอกเบี้ย {interest} บาท{"\n"}
-          ยอดรวม {total} บาท
-        </Text>
-
-        <TextInput
-          value={price}
-          onChangeText={setPrice}
-          style={styles.textInput}
-          placeholder="เงินต้น (บาท)"
-        />
-        <TextInput
-          value={rate}
-          onChangeText={setRate}
-          style={styles.textInput}
-          placeholder="อัตราดอกเบี้ย"
-        />
-        <TextInput
-          value={time}
-          onChangeText={setTime}
-          style={styles.textInput}
-          placeholder="ระยะเวลา (ปี)"
-        />
-        <TouchableOpacity style={styles.button} onPress={() => calIntersest()}>
-          <Text style={styles.textButton}>คำนวณ</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -96,7 +86,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   textInput: {
-    backgroundColor: "#cafcd7",
+    backgroundColor: "#cae6fcff",
     padding: 15,
     borderWidth: 1,
     width: "80%",
@@ -108,14 +98,14 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 15,
-    backgroundColor: "#fcd9d7",
+    backgroundColor: "#f3d7fcff",
     borderRadius: 15,
     margin: 10,
   },
   button2: {
     flexDirection: "row",
     padding: 15,
-    backgroundColor: "#fcd9d7",
+    backgroundColor: "#adffa7ff",
     borderRadius: 15,
     margin: 10,
     alignItems: "center",

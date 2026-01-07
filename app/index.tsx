@@ -16,7 +16,7 @@ export default function App() {
         style={styles.button}
         onPress={() => router.navigate("/page3")}
       >
-        <Text style={styles.textButton}>ไปหน้า 3 คำนวณดอกเบี้ย</Text>
+        <Text style={styles.textButton}>ไปหน้า 3 คำนวณพลังงานจลน์</Text>
       </TouchableOpacity>
     </View>
   );
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 15,
-    backgroundColor: "#fcd9d7",
+    backgroundColor: "#adffa7ff",
     borderRadius: 15,
     width: "70%",
   },
