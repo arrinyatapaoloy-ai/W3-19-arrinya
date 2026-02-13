@@ -9,66 +9,47 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FontAwesome6 } from "@expo/vector-icons";
 
-export default function Square() {
+export default function ConvertCmToInch() {
   const router = useRouter();
 
-  const [mass, setMass] = useState("");
-  const [velocity, setVelocity] = useState("");
-  const [energy, setEnergy] = useState(0);
+  const [cm, setCm] = useState("");
+  const [inch, setInch] = useState(0);
 
-  function calKineticEnergy() {
-    const m = parseFloat(mass) || 0;
-    const v = parseFloat(velocity) || 0;
-
-    const e = 0.5 * m * v * v;
-    setEnergy(e);
+  function convert() {
+    const value = parseFloat(cm) || 0;
+    const result = value / 2.54;
+    setInch(result.toFixed(2));
   }
 
   return (
     <View style={styles.body}>
-
       <View style={styles.container}>
+        <Text style={styles.mainTitle}>แปลงเซนติเมตรเป็นนิ้ว</Text>
 
-       <Text style={styles.mainTitle}>คำนวณพลังงานจลน์</Text>
         <Text style={styles.textResult}>
-          มวล {mass || 0} kg{"\n"}
-          ความเร็ว {velocity || 0} m/s{"\n"}
-          พลังงานจลน์ {energy} J
+          {cm || 0} cm = {inch} in
         </Text>
 
         <TextInput
-          value={mass}
-          onChangeText={setMass}
+          value={cm}
+          onChangeText={setCm}
           style={styles.textInput}
-          placeholder="มวล (kg)"
+          placeholder="กรอกค่าเซนติเมตร (cm)"
           keyboardType="numeric"
         />
-        <TextInput
-          value={velocity}
-          onChangeText={setVelocity}
-          style={styles.textInput}
-          placeholder="ความเร็ว (m/s)"
-          keyboardType="numeric"
-        />
-        <TouchableOpacity style={styles.button} onPress={() => calKineticEnergy()}>
-          <Text style={styles.textButton}>คำนวณ</Text>
+
+        <TouchableOpacity style={styles.button} onPress={convert}>
+          <Text style={styles.textButton}>แปลงหน่วย</Text>
         </TouchableOpacity>
       </View>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          width: "100%",
-        }}
+
+      <TouchableOpacity
+        style={styles.button2}
+        onPress={() => router.navigate("..")}
       >
-        <TouchableOpacity
-          style={styles.button2}
-          onPress={() => router.navigate("..")}
-        >
-          <FontAwesome6 name="chevron-left" size={20} />
-          <Text style={styles.textButton}>กลับหน้าแรก</Text>
-        </TouchableOpacity>
-      </View>
+        <FontAwesome6 name="chevron-left" size={20} />
+        <Text style={styles.textButton}>กลับหน้าแรก</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -110,7 +91,7 @@ const styles = StyleSheet.create({
     margin: 10,
     alignItems: "center",
     gap: 10,
-    width: "40%",
+    width: "60%",
     justifyContent: "center",
   },
   textButton: {
@@ -120,7 +101,7 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "flex-start",
+    alignItems: "center",
     gap: 20,
     width: "100%",
   },
